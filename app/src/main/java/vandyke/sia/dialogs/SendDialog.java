@@ -19,7 +19,7 @@ public class SendDialog extends DialogFragment {
 
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        final View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_send, null);
+        final View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_wallet_send, null);
         builder.setTitle("Send Siacoins")
                 .setView(view)
                 .setPositiveButton("Send", new DialogInterface.OnClickListener() {
@@ -45,7 +45,7 @@ public class SendDialog extends DialogFragment {
     }
 
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.dialog_send, null);
+        return inflater.inflate(R.layout.dialog_wallet_send, null);
     }
 
     public static void createAndShow(FragmentManager fragmentManager) {
