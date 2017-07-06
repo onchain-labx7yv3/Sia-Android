@@ -29,7 +29,7 @@ public class WalletSweepSeedFragment extends Fragment {
                         });
             }
         });
-        ((Button)view.findViewById(R.id.walletAddCancel)).setOnClickListener(new View.OnClickListener() {
+        ((Button)view.findViewById(R.id.walletCreateCancel)).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 container.setVisibility(View.GONE);
                 MainActivity.hideSoftKeyboard(getActivity());
