@@ -12,7 +12,6 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.os.IBinder;
-import vandyke.siamobile.MainActivity;
 
 public class CleanupService extends Service {
     @Override
@@ -32,7 +31,7 @@ public class CleanupService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        return START_REDELIVER_INTENT;
+        return START_STICKY;
     }
 
     @Override
@@ -43,11 +42,9 @@ public class CleanupService extends Service {
     @Override
     public void onTaskRemoved(Intent rootIntent) {
         super.onTaskRemoved(rootIntent);
-        if (!MainActivity.prefs.getBoolean("runLocalNodeInBackground", false)) {
-            stopService(new Intent(this, SiadMonitor.class));
-        }
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.cancelAll();
+        stopSelf();
     }
 
     @Override
