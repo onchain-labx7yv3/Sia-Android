@@ -43,8 +43,8 @@ public class CleanupService extends Service {
     @Override
     public void onTaskRemoved(Intent rootIntent) {
         super.onTaskRemoved(rootIntent);
-        if (MainActivity.prefs.getBoolean("runLocalNodeInBackground", false)) {
-            stopService(new Intent(this, Siad.class));
+        if (!MainActivity.prefs.getBoolean("runLocalNodeInBackground", false)) {
+            stopService(new Intent(this, SiadMonitor.class));
         }
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.cancelAll();
