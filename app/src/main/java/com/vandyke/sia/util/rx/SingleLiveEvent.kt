@@ -1,4 +1,8 @@
-package com.vandyke.sia.util
+/*
+ * Copyright (c) 2017 Nicholas van Dyke. All rights reserved.
+ */
+
+package com.vandyke.sia.util.rx
 
 import android.arch.lifecycle.LifecycleOwner
 import android.arch.lifecycle.MutableLiveData
